@@ -6,11 +6,11 @@ from typing import Any
 
 import requests
 from dotenv import load_dotenv
-from fastmcp import FastMCP
+from mcp.server.fastmcp import FastMCP
 
 load_dotenv(Path(__file__).with_name(".env"))
 
-mcp = FastMCP(name="Tmdb-Movie")
+mcp = FastMCP(name="Tmdb-Movie", host="127.0.0.1", port=8050)
 
 # ==============================================================================
 # YENİ: Tür listesi için önbellek (Cache) değişkenleri
@@ -206,9 +206,9 @@ if __name__ == "__main__":
     if transport == "stdio":
         mcp.run(transport="stdio")
     elif transport == "sse":
-        mcp.run(transport="sse", host="127.0.0.1", port=8050)
+        mcp.run(transport="sse")
     elif transport == "streamable-http":
-        mcp.run(transport="streamable-http", host="127.0.0.1", port=8050,
-                stateless_http=True)
+        mcp.settings.stateless_http = True
+        mcp.run(transport="streamable-http")
     else:
         raise ValueError(f"Bilinmeyen transport: {transport}")
